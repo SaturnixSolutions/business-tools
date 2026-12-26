@@ -1,2 +1,2 @@
-import WorkspaceApp from '@/components/workspace-app';
-export default function Page(){return <WorkspaceApp/>}
+import ToolboxApp from '@/components/toolbox-app';
+export default function Page(){return <ToolboxApp/>}

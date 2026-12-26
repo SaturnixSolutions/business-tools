@@ -1,13 +1,15 @@
 # Security and privacy
 
-Report suspected vulnerabilities using GitHub's private vulnerability reporting feature if it is enabled. If it is unavailable, open an issue requesting a private reporting contact, without posting exploit details, secret material, or private records.
+Report suspected vulnerabilities through GitHub private vulnerability reporting if enabled. Otherwise open an issue asking for a private reporting contact without publishing exploit details.
 
-Include the version/commit, affected feature, impact and minimal reproduction using synthetic data. Never test against another person's data or device without permission.
+Include the affected version or commit, browser, tool, impact and minimal reproduction with synthetic files. Never attach private documents or test another person's data without permission.
 
-## Data model
+## Data handling
 
-Business Tools does not require an account, backend or external database. Workspace records are stored in the browser or WebView local storage. Anyone with access to that browser profile or device may access that data. This is not encrypted storage or a multi-user access-control system. Clearing browser or app data can permanently remove records. Export backups regularly and protect those files.
+Business Tools is a static application: user inputs, files and results are kept temporarily in browser memory during processing. It has no account, database, application telemetry or document-upload endpoint. Download or copy outputs before navigating away. The site cannot protect information from a compromised device, browser extension or modified hosting origin. Use HTTPS and an origin you trust.
 
-The application has no runtime advertising, telemetry, analytics, or data-upload service. A hosting provider may separately log web requests. Use HTTPS and install only from an origin you trust. Review dependencies before distributing forks.
+Service-worker caching is for application assets, not user documents. Original inputs are not overwritten. Never assume metadata removal provides forensic sanitization; verify important outputs independently. Documents with unusual structures may exhaust browser resources, despite input size and dimension limits. Use trusted documents.
 
-This repository is not a certified accounting, tax, payroll, healthcare, or financial compliance product.
+For earlier versions, stored records may still exist in the browser; the application offers optional export without deleting them. Use caution when sharing a device.
+
+The software does not guarantee legal, tax, accounting or official-document compliance.

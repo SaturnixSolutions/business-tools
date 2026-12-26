@@ -1,6 +1,6 @@
 {
  "id":"/","name":"Business Tools","short_name":"BizTools",
- "description":"Your local-first business workspace",
+ "description":"Private instant business file and document utilities",
  "start_url":"/","scope":"/","display":"standalone",
  "background_color":"#f5f7fb","theme_color":"#f5f7fb",
  "icons":[

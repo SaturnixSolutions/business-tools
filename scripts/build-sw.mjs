@@ -5,7 +5,8 @@ const root='out',base=process.env.NEXT_PUBLIC_BASE_PATH||'';
 const home=base+'/';
 async function walk(dir){const items=await readdir(dir,{withFileTypes:true});return(await Promise.all(items.map(x=>x.isDirectory()?walk(join(dir,x.name)):join(dir,x.name)))).flat()}
 const paths=(await walk(join(root,'_next/static'))).map(x=>'/'+x.slice(root.length+1).replaceAll('\\','/'));
-const relativeShell=['/','/manifest.webmanifest','/icon-192.png','/icon-512.png',...paths];
+const vendor=(await walk(join(root,'vendor'))).map(x=>'/'+x.slice(root.length+1).replaceAll('\\','/'));
+const relativeShell=['/','/manifest.webmanifest','/icon-192.png','/icon-512.png',...paths,...vendor];
 const manifest=JSON.parse(await readFile('public/manifest.webmanifest','utf8'));
 manifest.id=home;manifest.start_url=home;manifest.scope=home;
 manifest.icons=manifest.icons.map(icon=>({...icon,src:base+icon.src}));
