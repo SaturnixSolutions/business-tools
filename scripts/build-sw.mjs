@@ -1,12 +1,20 @@
 import {readdir,readFile,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {join} from 'node:path';
-const root='out';
-async function walk(dir){const items=await readdir(dir,{withFileTypes:true});return (await Promise.all(items.map(x=>x.isDirectory()?walk(join(dir,x.name)):join(dir,x.name)))).flat();}
+const root='out',base=process.env.NEXT_PUBLIC_BASE_PATH||'';
+const home=base+'/';
+async function walk(dir){const items=await readdir(dir,{withFileTypes:true});return(await Promise.all(items.map(x=>x.isDirectory()?walk(join(dir,x.name)):join(dir,x.name)))).flat()}
 const paths=(await walk(join(root,'_next/static'))).map(x=>'/'+x.slice(root.length+1).replaceAll('\\','/'));
-const shell=['/','/manifest.webmanifest','/icon-192.png','/icon-512.png',...paths];
-const hash=createHash('sha256');for(const p of shell){hash.update(await readFile(join(root,p==='/'?'index.html':p.slice(1))))}
-const tag=hash.digest('hex').slice(0,12);
+const relativeShell=['/','/manifest.webmanifest','/icon-192.png','/icon-512.png',...paths];
+const manifest=JSON.parse(await readFile('public/manifest.webmanifest','utf8'));
+manifest.id=home;manifest.start_url=home;manifest.scope=home;
+manifest.icons=manifest.icons.map(icon=>({...icon,src:base+icon.src}));
+await writeFile('out/manifest.webmanifest',JSON.stringify(manifest,null,2)+'\n');
+await writeFile('out/.nojekyll','');
+const hash=createHash('sha256');
+for(const p of relativeShell)hash.update(await readFile(join(root,p==='/'?'index.html':p.slice(1))));
+const tag=hash.digest('hex').slice(0,12),scopeTag=createHash('sha256').update(home).digest('hex').slice(0,10);
+const prefix='business-tools-'+scopeTag+'-';
 const source=await readFile('public/sw.js','utf8');
-await writeFile('out/sw.js',source.replace("'business-tools-local-v1'",JSON.stringify('business-tools-'+tag)).replace("['/', '/manifest.webmanifest','/icon-192.png','/icon-512.png']",JSON.stringify(shell)));
-console.log('Offline app shell:',shell.length,'assets');
+await writeFile('out/sw.js',source.replace("'./'",JSON.stringify(home)).replace("'business-tools-scope-placeholder-'",JSON.stringify(prefix)).replace("'business-tools-cache-placeholder'",JSON.stringify(prefix+tag)).replace('const SHELL = [];','const SHELL = '+JSON.stringify(relativeShell.map(p=>base+p))+';'));
+console.log('Offline app shell:',relativeShell.length,'assets, scope:',home);

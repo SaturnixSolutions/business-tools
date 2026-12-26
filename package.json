@@ -1,7 +1,7 @@
 {
   "name": "business-tools",
-  "version": "0.1.0",
-  "description": "Mobile-first business workspace",
+  "version": "1.0.0",
+  "description": "Open-source, account-free, local-first all-in-one business toolkit",
   "scripts": {
     "dev": "next dev",
     "build": "next build && node scripts/build-sw.mjs",
@@ -32,5 +32,14 @@
   "private": true,
   "engines": {
     "node": ">=24"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SaturnixSolutions/business-tools.git"
+  },
+  "homepage": "https://github.com/SaturnixSolutions/business-tools",
+  "bugs": {
+    "url": "https://github.com/SaturnixSolutions/business-tools/issues"
   }
 }

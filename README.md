@@ -1,64 +1,98 @@
 # Business Tools
 
-A single, mobile-first workspace for small businesses. Built with Next.js App Router, React, TypeScript and Capacitor. Install the web app as a PWA, or build Android and iOS wrappers from the same exported UI.
+An open-source, local-first, all-in-one business workspace. Manage everyday business records and use practical calculators in a responsive website or installable Progressive Web App (PWA). All features work without a login, API key, backend, cloud database or subscription.
 
-## Features
+## What you can do
 
-- Dashboard: paid and outstanding invoice totals, recorded expenses, billed vs expense trend, open tasks and stock alerts.
-- Customers: add/edit/delete contacts, company and lifecycle status.
-- Invoices: track draft, unpaid, paid and overdue invoices (not a tax invoice generator).
-- Expenses: categorize and track business costs.
-- Inventory: product SKUs, stock counts, unit prices and low-stock alerts.
-- Tasks: priorities, dates and statuses.
-- Search, filters, per-module CSV export, workspace JSON backup/restore, demo mode and local data persistence.
+| Tool | Working functionality |
+| --- | --- |
+| Overview | Paid and outstanding invoice totals, recorded expenses, six-month billing activity, task and stock alerts |
+| Customers | Contact directory, companies and lead/customer status |
+| Suppliers | Supplier and service-provider directory, category and contact details |
+| Quotations | References, pricing, validity, status, printable preview and conversion of accepted quotations to invoices |
+| Invoices | Track draft, unpaid, paid and overdue invoices; print or save the invoice to PDF in a supported browser |
+| Expenses | Record costs by category, amount, date and notes |
+| Inventory | SKUs, quantities, unit prices and reorder alerts |
+| Projects | Customer, budget, project dates, notes and progress |
+| Appointments | Meeting and booking records, date, local time, notes and status |
+| Tasks | Deadlines, priorities, completion and reopening |
+| Notes | Searchable business notes with categories and archive status |
+| Calculators | Profit margin and markup, target margin pricing, break-even, discounts, tax-exclusive and tax-inclusive totals, service estimates and return on cost |
+| Data portability | Search, status filters, CSV export, JSON backup and restore, business profile and display currency |
 
-## Run the website
+Suitable for small retail stores, agencies, consultants, freelancers, service providers, education businesses, clubs and other organizations that need a single-device business toolkit. It is not specialized ERP, certified accounting or enterprise resource planning software.
 
-Requires Node.js 24+ and npm.
+A fresh installation starts **empty**: no fictional customers, invoices, sample records, seeded accounts or placeholder features.
+
+## Privacy-first architecture
+
+- Next.js App Router, TypeScript, React and a static export.
+- Local storage in the browser / WebView. No external database, authentication, runtime telemetry or network API is required for workspaces.
+- Responsive interface with desktop sidebar and mobile navigation.
+- Versioned service worker precaches the production app shell for offline use.
+- Capacitor configuration for building Android and iOS wrappers from the root static export.
+- Workspace backup schema version 2 imports version 1 backups, preserving records and explicitly identifying any legacy sample workspace.
+
+Records are **not encrypted or synchronized** between browsers or devices. Do not use a shared browser profile for confidential records. Back up regularly; clearing browser/app data can permanently erase the workspace. Changing currency affects display only, not historical monetary values. Financial calculators and printable invoices are general-purpose records, not tax or accounting compliance. The billed trend uses issue dates and excludes draft invoices, not actual cash flow. Appointments are local-time records and do not send reminders. Inventory records track manual stock counts, not automatic purchase/sales ledger movements.
+
+## Run locally
+
+Prerequisites: Node.js 24+ and npm.
 
 ```bash
+git clone https://github.com/SaturnixSolutions/business-tools.git
+cd business-tools
 npm ci
 npm run dev
 ```
 
-Open http://localhost:3000. For production:
+Open http://localhost:3000.
 
-```bash
-npm run build
-npm run preview
-```
-
-The build produces a static `out/` directory, including a versioned service worker that precaches the app shell. Deploy it to any HTTPS static host, at the domain root. On supported browsers, install from the browser menu; iOS Safari uses Share → Add to Home Screen. Offline use is available after the production app has successfully loaded and cached its assets. Development mode does not register the service worker.
-
-## Build mobile app (Android / iOS)
-
-```bash
-npm ci
-npm run build
-npx cap add android
-npx cap add ios   # on macOS
-npm run mobile:sync
-npm run mobile:android
-# or, on macOS with Xcode:
-npm run mobile:ios
-```
-
-Run `cap add` only once per native platform, then use `npm run mobile:sync` after web changes. Android requires Android Studio and an appropriate Android SDK/JDK; iOS requires macOS and Xcode. Configure your own unique app identifier in `capacitor.config.ts` before distributing a native build. Native signing, store accounts, production packaging and publishing are separate steps.
-
-## Data and limitations
-
-This is a functional, local-first MVP, not a multi-user production SaaS. On first launch it contains no real business records; the demo button loads fictional examples. Data is stored in browser/WebView local storage, not sent to a server. Each device or browser has separate data. Export JSON backups regularly, especially before clearing browser/app data. Do not enter sensitive business data on a shared device; there is no authentication, encryption at rest, cloud sync, accounting compliance or server-side backup. Currency settings are formatting only; the app does not convert historical amounts. Invoice totals are tracking values, not a tax or accounting statement.
-
-## Verification
+## Production build
 
 ```bash
 npm run typecheck
 npm test
 npm run build
+npm run preview
 ```
 
-GitHub Actions runs these checks for pushes to main and pull requests.
+Serve the generated `out/` directory over HTTPS. No server-side runtime or database setup is necessary. Never deploy raw customer data or backups with the code. Offline use is available after the app shell has fully cached on the device. In development, the service worker is not registered.
 
-## Next phase
+### GitHub Pages
 
-Add a secure database + account authentication, tenant-based access control, audited server-side transactions, cross-device synchronization, encrypted backups, tax-compliant invoice generation and production mobile signing.
+The included `.github/workflows/pages.yml` builds and publishes the static PWA on pushes to `main` and on manual workflow dispatch. Enable repository **Settings → Pages → Build and deployment → Source → GitHub Actions** once before deploying. In a fork, use the same steps. The workflow reads the configured Pages base path and builds accordingly.
+
+For another subdirectory-based static host, set `NEXT_PUBLIC_BASE_PATH` (for example, `/business-tools`) during the build, and use the same value for preview. Leave it unset when hosting at the root or generating a Capacitor mobile build.
+
+### Install on mobile and desktop
+
+On supported browsers, install the deployed PWA from the browser menu. iOS Safari supports Share → Add to Home Screen. The PWA works independently without an App Store account. The production website must be available through HTTPS for installation.
+
+### Native mobile wrappers (optional)
+
+The repository contains shared web code and Capacitor configuration, not signed app-store binaries.
+
+```bash
+npm run build
+npx cap add android
+# On macOS:
+npx cap add ios
+npm run mobile:sync
+npm run mobile:android
+# Or on macOS: npm run mobile:ios
+```
+
+The platform generation commands are one-time steps. After changes, run `npm run mobile:sync`. Android requires a compatible Android Studio, JDK and Android SDK; iOS requires macOS and Xcode. Choose a unique app ID before distribution. Native signing, device-specific verification and store publication are separate. Browser printing and downloading may vary in native WebViews; use the installed PWA where those capabilities are required.
+
+## Development and verification
+
+- `npm run typecheck` generates route types and checks TypeScript.
+- `npm test` runs business logic, validation, migration, export and calculator tests using synthetic test inputs that are never loaded into the application.
+- `npm run build` produces the static production assets and scoped precache manifest.
+
+Continuous integration runs on pushes and pull requests. See [CONTRIBUTING.md](CONTRIBUTING.md) for contributions and [SECURITY.md](SECURITY.md) for responsible reporting.
+
+## License
+
+[MIT](LICENSE). Anyone may use, modify and redistribute the software under the license conditions. Third-party dependencies remain under their respective licenses.
