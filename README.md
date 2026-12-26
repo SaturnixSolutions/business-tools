@@ -14,7 +14,7 @@ A single, mobile-first workspace for small businesses. Built with Next.js App Ro
 
 ## Run the website
 
-Requires Node.js 22+ and npm.
+Requires Node.js 24+ and npm.
 
 ```bash
 npm ci
@@ -36,7 +36,7 @@ The build produces a static `out/` directory, including a versioned service work
 npm ci
 npm run build
 npx cap add android
-npx cap add ios
+npx cap add ios   # on macOS
 npm run mobile:sync
 npm run mobile:android
 # or, on macOS with Xcode:
@@ -57,7 +57,7 @@ npm test
 npm run build
 ```
 
-GitHub Actions runs these checks for pushes and pull requests.
+GitHub Actions runs these checks for pushes to main and pull requests.
 
 ## Next phase
 
