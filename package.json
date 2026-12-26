@@ -1,7 +1,7 @@
 {
   "name": "business-tools",
-  "version": "2.0.0",
-  "description": "Open-source, privacy-first instant business file and document utilities",
+  "version": "3.0.0",
+  "description": "Open-source, privacy-first toolbox of 241 on-device business, developer, student, print and file utilities",
   "scripts": {
     "dev": "node scripts/prepare-vendor.mjs && next dev",
     "build": "node scripts/prepare-vendor.mjs && next build && node scripts/build-sw.mjs",

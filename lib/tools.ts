@@ -1,4 +1,4 @@
-export type Category='Image'|'PDF'|'Office'|'QR & Barcode'|'Policies'|'Text & Data'|'Calculators';
+export type Category='Image'|'PDF'|'Office'|'QR & Barcode'|'Policies'|'Text & Data'|'Calculators'|'Developer'|'Student & Math'|'Business'|'Units & Dates'|'Print & Scan'|'Files & ZIP';
 export type Field={key:string;label:string;kind:'text'|'textarea'|'number'|'select'|'color'|'checkbox';initial:string;placeholder?:string;min?:number;max?:number;step?:number;choices?:{value:string;label:string}[];required?:boolean;help?:string};
 export type FileSpec={accept:string;label:string;multiple?:boolean;optional?:boolean;capture?:boolean};
 export type Tool={id:string;name:string;category:Category;description:string;fields:Field[];file?:FileSpec;detail?:string};
@@ -79,7 +79,8 @@ const definitions:Tool[]=[
  {id:'dedupe-lines',name:'Duplicate Line Remover',category:'Text & Data',description:'Remove repeated lines while retaining their first occurrence.',file:optionalText,fields:[area('content','Input','Paste text or select a file'),check('caseSensitive','Case-sensitive comparison',true),check('trim','Trim surrounding whitespace',false)]},
  {id:'whitespace',name:'Text Whitespace Cleaner',category:'Text & Data',description:'Normalize spacing, trim each line and remove extra empty lines.',file:optionalText,fields:[area('content','Input','Paste text or select a file'),check('blank','Remove repeated blank lines',true)]},
 ];
-import {calculators} from './calculations';
+import {calculators} from './calculations.ts';
+import {extendedTools} from './extended/index.ts';
 const calculatorTools:Tool[]=calculators.map(c=>({id:'calc-'+c.id,name:c.name,category:'Calculators',description:c.description,fields:[...c.inputs.map(i=>number(i.key,i.label,'',i.min,'max'in i?i.max:1e10,.01)),select('currency','Display currency','INR',['INR','USD','EUR','GBP','AUD','CAD','SGD','AED'])]}));
-export const tools:Tool[]=[...definitions,...calculatorTools];
-export const categories:Category[]=['Image','PDF','Office','QR & Barcode','Policies','Text & Data','Calculators'];
+export const tools:Tool[]=[...definitions,...calculatorTools,...extendedTools];
+export const categories:Category[]=['Image','PDF','Office','Print & Scan','QR & Barcode','Business','Developer','Student & Math','Text & Data','Calculators','Units & Dates','Files & ZIP','Policies'];

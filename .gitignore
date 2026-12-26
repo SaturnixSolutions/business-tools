@@ -16,3 +16,6 @@ ios/App/App.xcworkspace/xcuserdata/
 
 next-env.d.ts
 public/vendor/
+
+.venv/
+__pycache__/
